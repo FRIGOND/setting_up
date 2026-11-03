@@ -1,6 +1,3 @@
-#include <fcntl.h>
-#include <unistd.h>
-#include <sys/stat.h>
 #include "my.h"
 
 long read_all(int file, data_t *data)
@@ -15,7 +12,8 @@ long read_all(int file, data_t *data)
         return 0;
     buffer[reader] = '\0';
     data->file_data.buffer = buffer;
-    set_nb_rows(data);
+    if (set_nb_rows(data) == -1)
+        return -3;
     set_lenght(data);
     if (valid_map(data) == -1)
         return -3;

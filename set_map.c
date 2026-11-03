@@ -1,16 +1,22 @@
 #include "my.h"
 
-void set_nb_rows(data_t *data)
+int set_nb_rows(data_t *data)
 {
     int i = 0;
-    while (data->file_data.buffer[i] != '\n' && data->file_data.buffer[i] != '\0' && (data->file_data.buffer[i] >= '0' && data->file_data.buffer[i] <= '9')) {
-        data->nb_rows = data->nb_rows * 10 + (data->file_data.buffer[i] - '0');
+    while (data->file_data.buffer[i] != '\n' && data->file_data.buffer[i] != '\0') {
+        if (data->file_data.buffer[i] >= '0' && data->file_data.buffer[i] <= '9'){
+            data->nb_rows = data->nb_rows * 10 + (data->file_data.buffer[i] - '0');
+        } else {
+            data->error = 84;
+            return -1;
+        }
         i++;
     }
     if (data->file_data.buffer[i] == '\0')
         data->file_data.index_start = i;
     else
         data->file_data.index_start = i + 1;
+    return 0;
 }
 
 void set_lenght(data_t *data)
@@ -46,10 +52,21 @@ int valid_map(data_t *data)
     return 0;
 }
 
-int set_map(data_t *data)
+void set_map(data_t *data)
 {
-    int i_global = 0; 
+    int i_global = data->file_data.index_start;
+    int i_line = 0;
 
     data->map = malloc(sizeof(char *) * (data->nb_rows + 1));
-    while (data->file_data.buffer[i_global] != '\0') {}
+    while (data->file_data.buffer[i_global] != '\0') {
+        data->map[i_line] = malloc(sizeof(char) * (data->lenght + 1));
+        for (int i = 0; data->file_data.buffer[i_global] != '\n'; i++) {
+            data->map[i_line][i] = data->file_data.buffer[i_global];
+            i_global++;
+        }
+        data->map[i_line][data->lenght] = '\0';
+        i_line++;
+        i_global++;
+    }
+    data->map[data->nb_rows] = NULL;
 }
