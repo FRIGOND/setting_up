@@ -3,7 +3,7 @@
 void set_nb_rows(data_t *data)
 {
     int i = 0;
-    while (data->file_data.buffer[i] != '\n' && data->file_data.buffer[i] != '\0') {
+    while (data->file_data.buffer[i] != '\n' && data->file_data.buffer[i] != '\0' && (data->file_data.buffer[i] >= '0' && data->file_data.buffer[i] <= '9')) {
         data->nb_rows = data->nb_rows * 10 + (data->file_data.buffer[i] - '0');
         i++;
     }
@@ -41,12 +41,12 @@ int valid_map(data_t *data)
         } else
             i++;
     }
-    if (rows != data->nb_rows || data->lenght == 0)
+    if (rows != data->nb_rows || data->lenght == 0 || i != 0)
         return -1;
     return 0;
 }
 
-int set_map(data_t *data)// -3 si erreur donc si les caractere sont pas bon.
+int set_map(data_t *data)
 {
     int i_global = 0; 
 
