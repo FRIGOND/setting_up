@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** SettingUp
+** File description:
+** function for stocking the map in a char **.
+*/
+
 #include "my.h"
 
 long read_all(int file, data_t *data)
@@ -36,7 +43,7 @@ int open_file(char *path, data_t *data)
     return reader;
 }
 
-void stock_tab(data_t *data)
+void stock_tab(data_t *data) // faire en 2 fonction.
 {
     switch (open_file(data->file_data.path, data)) {
         case -1:
