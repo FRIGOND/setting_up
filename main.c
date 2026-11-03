@@ -10,7 +10,7 @@ int main(int argc, char **argv)
         stock_tab(&data);
         // appele resolve si data.error == 0
     } else if (argc == 3) {
-        // génération
+        create_map(&data, argv[2], argv[1]);
         // appele resolve si data.error == 0
     } else {
         write(2, "Error: Invalid number of arguments\n", 34);

@@ -7,7 +7,6 @@ int set_nb_rows(data_t *data)
         if (data->file_data.buffer[i] >= '0' && data->file_data.buffer[i] <= '9'){
             data->nb_rows = data->nb_rows * 10 + (data->file_data.buffer[i] - '0');
         } else {
-            data->error = 84;
             return -1;
         }
         i++;

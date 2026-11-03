@@ -25,5 +25,6 @@ typedef struct data_all {
 void set_lenght(data_t *data);
 int set_nb_rows(data_t *data);
 void set_map(data_t *data);
+void create_map(data_t *data, char *nb_rows, char *map);
 
 #endif
