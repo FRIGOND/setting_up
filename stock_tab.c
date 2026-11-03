@@ -10,13 +10,15 @@ long read_all(int file, data_t *data)
     long reader = read(file, buffer, size_buffer);
 
     buffer[reader] = '\0';
-    if (reader == -1) {
+    if (reader == -1)
         return -2;
-    }
+    if (reader == 0)
+        return 0;
     data->file_data.buffer = buffer;
     set_nb_rows(data);
-    set_lenght(data);
-    set_map(data); // -3 si erreur
+    if (set_lenght(data) == -1)
+        return -3;
+    set_map(data); // -3 si erreur donc si les caractere sont pas bon.
 
     return reader;
 }

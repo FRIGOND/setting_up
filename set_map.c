@@ -10,15 +10,16 @@ void set_nb_rows(data_t *data)
     data->file_data.index_start = i + 1;
 }
 
-void set_lenght(data_t *data)
+int set_lenght(data_t *data)
 {
     int index_parcours = data->file_data.index_start;
     int lenght_actuel = 0;
     int lenght_max = 0;
+    int not_same = 0;
 
     for (index_parcours; data->file_data.buffer[index_parcours] != '\0'; index_parcours++) {
-        
         if (data->file_data.buffer[index_parcours] == '\n') {
+            not_same = (lenght_max != 0 && lenght_max != lenght_actuel) ? 1 : 0;
             lenght_max = lenght_actuel;
             lenght_actuel = 0;
         } else {
@@ -26,6 +27,10 @@ void set_lenght(data_t *data)
         }
     }
     data->lenght = lenght_max;
+    if (not_same == 1) {
+        return -1;
+    }
+    return 0;
 }
 
 void set_map(char **buffer, data_t *data)

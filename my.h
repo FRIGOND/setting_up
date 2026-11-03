@@ -18,7 +18,7 @@ typedef struct data_all {
     char **map;
 } data_t;
 
-void set_lenght(data_t *data);
+int set_lenght(data_t *data);
 void set_nb_rows(data_t *data);
 void set_map(data_t *data);
 
