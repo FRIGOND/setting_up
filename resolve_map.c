@@ -56,7 +56,7 @@ void set_square(data_t *data)
 void display_map(data_t *data)
 {
     for (int i = 0; data->map[i] != NULL; i++){
-        my_putstr(data->map[i]);
+        write(1, data->map[i], my_strlen(data->map[i]));
         my_putchar('\n');
     }
 }
