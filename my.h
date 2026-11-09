@@ -38,6 +38,7 @@ typedef struct data_all {
     struct carre_max max;
 } data_t;
 
+void my_putchar(char c);
 void my_putstr(char const *str);
 int my_strlen(char const *str);
 void set_lenght(data_t *data);

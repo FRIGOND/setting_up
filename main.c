@@ -9,9 +9,7 @@
 
 void free_map(data_t *data)
 {
-    int i = 0;
-
-    for (; data->map[i] != NULL; i++){
+    for (int i = 0; data->map[i] != NULL; i++){
         free(data->map[i]);
     }
     free(data->map);

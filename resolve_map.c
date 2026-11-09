@@ -55,6 +55,7 @@ void display_map(data_t *data)
 {
     for (int i = 0; data->map[i] != NULL; i++){
         my_putstr(data->map[i]);
+        my_putchar('\n');
     }
 }
 
