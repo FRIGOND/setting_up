@@ -43,19 +43,11 @@ int open_file(char *path, data_t *data)
     return reader;
 }
 
-void stock_tab(data_t *data) // faire en 2 fonction.
+static stock_tab_2(data_t *data, int stock_error)
 {
-    switch (open_file(data->file_data.path, data)) {
-        case -1:
-            write(2, "Error opening file\n", 19);
-            data->error = 84;
-            return;
+    switch (stock_error) {
         case -2:
             write(2, "Error reading file\n", 19);
-            data->error = 84;
-            return;
-        case 0:
-            write(2, "Error: File is empty\n", 21);
             data->error = 84;
             return;
         case -3:
@@ -66,5 +58,22 @@ void stock_tab(data_t *data) // faire en 2 fonction.
             write(2, "Error getting file stats\n", 25);
             data->error = 84;
             return;
+    }
+}
+
+void stock_tab(data_t *data)
+{
+    int stock_error = open_file(data->file_data.path, data);
+    switch (stock_error) {
+        case 0:
+            write(2, "Error: File is empty\n", 21);
+            data->error = 84;
+            return;
+        case -1:
+            write(2, "Error opening file\n", 19);
+            data->error = 84;
+            return;
+        default:
+            stock_tab_2(data, stock_error);
     }
 }
