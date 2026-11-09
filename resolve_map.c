@@ -51,7 +51,12 @@ void set_square(data_t *data)
     }
 }
 
-
+void display_map(data_t *data)
+{
+    for (int i = 0; data->map[i] != NULL; i++){
+        my_putstr(data->map[i]);
+    }
+}
 
 void resolve_map(data_t *data)
 {
@@ -61,5 +66,5 @@ void resolve_map(data_t *data)
         }
     }
     set_square(data);
-    //afficher la map
+    display_map(data);
 }
