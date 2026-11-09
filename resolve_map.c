@@ -44,8 +44,10 @@ void carre_max(data_t *data, int i1, int i2)
 
 void set_square(data_t *data)
 {
-    for (int i1 = data->max.i1; i1 < (data->max.i1 + data->max.carre_max); i1++){
-        for (int i2 = data->max.i2; i2 < (data->max.i2 + data->max.carre_max); i2++){
+    for (int i1 = data->max.i1;
+        i1 < (data->max.i1 + data->max.carre_max); i1++){
+        for (int i2 = data->max.i2;
+            i2 < (data->max.i2 + data->max.carre_max); i2++){
             data->map[i1][i2] = 'x';
         }
     }
