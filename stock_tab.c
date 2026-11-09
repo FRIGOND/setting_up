@@ -10,15 +10,15 @@
 long read_all(int file, data_t *data)
 {
     long size_buffer = data->file_data.info_stat.st_size;
-    char buffer[size_buffer + 1];
-    long reader = read(file, buffer, size_buffer);
+    long reader;
 
+    data->file_data.buffer = malloc(sizeof(char) * (size_buffer + 1));
+    reader = read(file, data->file_data.buffer, size_buffer);
     if (reader == -1)
         return -2;
     if (reader == 0)
         return 0;
-    buffer[reader] = '\0';
-    data->file_data.buffer = buffer;
+    data->file_data.buffer[reader] = '\0';
     if (set_nb_rows(data) == -1)
         return -3;
     set_lenght(data);
@@ -36,14 +36,17 @@ int open_file(char *path, data_t *data)
     if (file_open == -1) {
         return -1;
     }
-    if (stat(data->file_data.path, &data->file_data.info_stat) == -1)
+    if (stat(data->file_data.path, &data->file_data.info_stat) == -1){
+        close(file_open);
         return -4;
+    }
     reader = read_all(file_open, data);
     close(file_open);
+    free(data->file_data.buffer);
     return reader;
 }
 
-void static stock_tab_2(data_t *data, int stock_error)
+static void stock_tab_2(data_t *data, int stock_error)
 {
     switch (stock_error) {
         case -2:
