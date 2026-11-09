@@ -43,7 +43,7 @@ int open_file(char *path, data_t *data)
     return reader;
 }
 
-static stock_tab_2(data_t *data, int stock_error)
+void static stock_tab_2(data_t *data, int stock_error)
 {
     switch (stock_error) {
         case -2:
@@ -64,6 +64,7 @@ static stock_tab_2(data_t *data, int stock_error)
 void stock_tab(data_t *data)
 {
     int stock_error = open_file(data->file_data.path, data);
+
     switch (stock_error) {
         case 0:
             write(2, "Error: File is empty\n", 21);
