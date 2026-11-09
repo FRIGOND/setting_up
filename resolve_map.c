@@ -29,7 +29,7 @@ static int carre_valid(data_t *data, int i1, int i2, int pos_add)
 
 void carre_max(data_t *data, int i1, int i2)
 {
-    int total_carre = 1;
+    int total_carre = data->max.carre_max;
 
     while (carre_valid(data, i1, i2, total_carre)){
         total_carre++;
