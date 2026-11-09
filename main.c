@@ -39,4 +39,3 @@ int main(int argc, char **argv)
         free_map(&data);
     return data.error;
 }
-//idea : for resolve : parcours 1 a 1 si pas obstacle 'o' tester diagonale de plus en plus grand ou sa passe puis check si > au plus grd trouver

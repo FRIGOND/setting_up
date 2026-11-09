@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** SettingUp
 ** File description:
-** main
+** find the largest square
 */
 
 #include "my.h"
@@ -13,7 +13,7 @@ void is_obstacle(int *carre_ok, data_t *data, int i1, int i2)
         (*carre_ok) = 0;
 }
 
-int carre_valid(data_t *data, int i1, int i2, int pos_add)
+static int carre_valid(data_t *data, int i1, int i2, int pos_add)
 {
     int carre_ok = 1;
 
@@ -42,6 +42,17 @@ void carre_max(data_t *data, int i1, int i2)
     }
 }
 
+void set_square(data_t *data)
+{
+    for (int i1 = data->max.i1; i1 < (data->max.i1 + data->max.carre_max); i1++){
+        for (int i2 = data->max.i2; i2 < (data->max.i2 + data->max.carre_max); i2++){
+            data->map[i1][i2] = 'x';
+        }
+    }
+}
+
+
+
 void resolve_map(data_t *data)
 {
     for (int i1 = 0; data->map[i1] != NULL; i1++){
@@ -49,6 +60,6 @@ void resolve_map(data_t *data)
             carre_max(data, i1, i2);
         }
     }
-    //set le carre dans la map mtn
+    set_square(data);
     //afficher la map
 }
