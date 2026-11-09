@@ -21,7 +21,7 @@ CFLAGS = -Wall -Wextra
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	gcc -o $(NAME) $(OBJ)
+	$(CC) -o $(NAME) $(OBJ)
 
 clean:
 	rm -f $(OBJ)

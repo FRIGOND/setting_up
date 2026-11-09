@@ -23,12 +23,19 @@ struct data_file {
     int index_start;
 };
 
+struct carre_max {
+    int carre_max;
+    int i1;
+    int i2;
+};
+
 typedef struct data_all {
     int error;
     struct data_file file_data;
     int lenght;
     int nb_rows;
     char **map;
+    struct carre_max max;
 } data_t;
 
 int my_strlen(char const *str);
