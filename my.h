@@ -38,5 +38,6 @@ int valid_map(data_t *data);
 void stock_tab(data_t *data);
 void set_map(data_t *data);
 void create_map(data_t *data, char *nb_rows, char *map);
+void resolve_map(data_t *data);
 
 #endif
